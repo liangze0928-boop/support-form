@@ -1,7 +1,9 @@
 import { StrictMode } from "react";
+import { Provider } from "react-redux";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+import { store } from "./store";
 import ConfirmationPage from "./pages/ConfirmationPage.tsx";
 import FormPage from "./pages/FormPage.tsx";
 
@@ -22,6 +24,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
   </StrictMode>
 );

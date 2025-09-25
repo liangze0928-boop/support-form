@@ -13,6 +13,9 @@ import {
   Autocomplete,
 } from "@mui/material";
 
+import { useDispatch } from "react-redux";
+import { saveForm } from "../features/form/formSlice";
+import type { AppDispatch } from "../store";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -28,6 +31,7 @@ import AddIcon from "@mui/icons-material/Add";
 
 export default function FormPage() {
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
 
   const {
     control,
@@ -48,7 +52,7 @@ export default function FormPage() {
   const { fields, append, remove } = useFieldArray({ control, name: "steps" });
 
   const onSubmit = (data: SupportRequestFormData) => {
-    console.log("Form Data:", data);
+    dispatch(saveForm(data));
     navigate("/confirmation");
   };
 
