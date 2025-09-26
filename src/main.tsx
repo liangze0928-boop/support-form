@@ -8,6 +8,7 @@ import ConfirmationPage from "./pages/ConfirmationPage.tsx";
 import FormPage from "./pages/FormPage.tsx";
 
 import "./index.css";
+import { Box, Typography } from "@mui/material";
 
 const router = createBrowserRouter([
   { path: "/", element: <FormPage /> },
@@ -15,9 +16,9 @@ const router = createBrowserRouter([
   {
     path: "*",
     element: (
-      <div>
-        <h1>404 Not Found</h1>
-      </div>
+      <Typography component={"h1"} variant="h5" color="error" align="center">
+        404 Not Found
+      </Typography>
     ),
   },
 ]);
@@ -25,7 +26,17 @@ const router = createBrowserRouter([
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <Box
+        sx={{
+          minHeight: "100dvh",
+          width: "100vw",
+          display: "grid",
+          placeItems: "center",
+          bgcolor: "background.default",
+        }}
+      >
+        <RouterProvider router={router} />
+      </Box>
     </Provider>
   </StrictMode>
 );

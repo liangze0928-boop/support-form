@@ -3,7 +3,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Box,
   Container,
-  Paper,
   Stack,
   Typography,
   TextField,
@@ -14,7 +13,7 @@ import {
 } from "@mui/material";
 
 import { useDispatch } from "react-redux";
-import { saveForm } from "../features/form/formSlice";
+import { saveForm, clearForm } from "../features/form/formSlice";
 import type { AppDispatch } from "../store";
 import { useNavigate } from "react-router-dom";
 
@@ -28,6 +27,15 @@ import {
 
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import AddIcon from "@mui/icons-material/Add";
+import FormCard from "../components/FormCard";
+
+const DEFAULT_VALUES: SupportRequestFormData = {
+  fullName: "",
+  email: "",
+  issueType: ISSUE_OPTIONS[0],
+  tags: [],
+  steps: [{ description: "" }],
+};
 
 export default function FormPage() {
   const navigate = useNavigate();
@@ -37,16 +45,11 @@ export default function FormPage() {
     control,
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<SupportRequestFormData>({
     resolver: zodResolver(supportRequestSchema),
-    defaultValues: {
-      fullName: "",
-      email: "",
-      issueType: ISSUE_OPTIONS[0],
-      tags: [],
-      steps: [{ description: "" }],
-    },
+    defaultValues: DEFAULT_VALUES,
   });
 
   const { fields, append, remove } = useFieldArray({ control, name: "steps" });
@@ -58,8 +61,8 @@ export default function FormPage() {
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
-      <Paper elevation={1} sx={{ p: { xs: 2, md: 3 } }}>
-        <Typography component={"h1"} variant="h5" sx={{ mb: 2 }}>
+      <FormCard>
+        <Typography component={"h1"} variant="h5" sx={{ mb: 6 }}>
           Support Request Form
         </Typography>
 
@@ -190,7 +193,6 @@ export default function FormPage() {
                     aria-label={`Remove step ${index + 1}`}
                     onClick={() => remove(index)}
                     disabled={fields.length <= 1}
-                    edge="end"
                   >
                     <DeleteOutlineIcon />
                   </IconButton>
@@ -206,13 +208,16 @@ export default function FormPage() {
             <Button
               type="button"
               variant="outlined"
-              onClick={() => location.reload()}
+              onClick={() => {
+                reset(DEFAULT_VALUES);
+                dispatch(clearForm());
+              }}
             >
               Reset
             </Button>
           </Stack>
         </Box>
-      </Paper>
+      </FormCard>
     </Container>
   );
 }

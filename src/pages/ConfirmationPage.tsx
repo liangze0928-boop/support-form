@@ -1,28 +1,41 @@
 import { useSelector } from "react-redux";
 
-import { Box, Paper, Stack, Typography, Chip, Divider } from "@mui/material";
+import {
+  Stack,
+  Typography,
+  Chip,
+  Divider,
+  Container,
+  Button,
+} from "@mui/material";
 
 import type { RootState } from "../store";
+import FormCard from "../components/FormCard";
 
 export default function ConfirmationPage() {
   const data = useSelector((s: RootState) => s.form.lastSubmission);
 
   if (!data)
     return (
-      <Box sx={{ p: 3 }}>
-        <Paper sx={{ p: 3 }}>
+      <Container maxWidth="md" sx={{ py: 4 }}>
+        <FormCard>
           <Typography variant="h5">No submission yet</Typography>
           <Typography sx={{ mt: 1 }} color="text.secondary">
             Go back to the form and submit one.
           </Typography>
-        </Paper>
-      </Box>
+          <Button variant="contained" sx={{ mt: 3 }}>
+            <a href="/" style={{ textDecoration: "none", color: "inherit" }}>
+              Back to Form
+            </a>
+          </Button>
+        </FormCard>
+      </Container>
     );
 
   return (
-    <Box sx={{ p: 3 }}>
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h5" gutterBottom>
+    <Container maxWidth="md" sx={{ py: 4 }}>
+      <FormCard>
+        <Typography variant="h5" sx={{ mb: 6 }}>
           Submission Confirmation
         </Typography>
         <Stack spacing={1} divider={<Divider flexItem />}>
@@ -52,7 +65,7 @@ export default function ConfirmationPage() {
             </ol>
           </div>
         </Stack>
-      </Paper>
-    </Box>
+      </FormCard>
+    </Container>
   );
 }
