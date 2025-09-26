@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+A small demo app showcasing a modern React form flow:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **UI**: MUI v6
+- **Routing**: React Router
+- **Forms**: React Hook Form + Zod (schema‑driven validation)
+- **State**: Redux Toolkit (stores last submission for confirmation page)
+- **Testing**: Vitest + Testing Library (+ jest-dom/vitest)
+- **Language/Build**: TypeScript + Vite, package manager: pnpm
 
-Currently, two official plugins are available:
+## Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Prerequisites
 
-## React Compiler
+- Node ≥ 18
+- pnpm ≥ 8
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Install & Run
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm dev            # start dev server
+pnpm build          # production build
+pnpm preview        # preview built app
+pnpm test           # run unit tests (once)
+pnpm test:watch     # run tests in watch mode
+```
+
+## Project Structure
+
+```
+src/
+  components/
+    FormCard.tsx           # reusable card (border/shadow/focus ring)
+  features/
+    form/
+      schema.ts            # Zod schema & types
+      formSlice.ts         # RTK slice (saveForm / clearForm)
+      __tests__/           # unit tests (schema / slice)
+  pages/
+    FormPage.tsx           # form page (MUI + RHF + Zod)
+    ConfirmationPage.tsx   # shows last submission (Redux)
+  store.ts                 # configureStore + types
+  main.tsx                 # Router + Provider + ThemeProvider + CssBaseline
+  setupTests.ts            # vitest + RTL setup (jest-dom/vitest + cleanup)
 ```
